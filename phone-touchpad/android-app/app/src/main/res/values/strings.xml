@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">手机触摸板</string>
+    <string name="pad_hint">单指移动 · 轻点单击 · 双指轻点右键\n双指滑动滚动 · 捏合缩放 · 三指拖移\n三指上下左右 = 系统快捷操作 · 四指左右 = 虚拟桌面\n竖屏右侧悬浮球: 按住上下拖 = 滚动 · 双击 = 移动位置</string>
+    <string name="about_text">手机触摸板 v1.2.0 (蓝牙 HID)\n首页三入口: 触摸板 / 语音输入 / 体感指针。\n手机模拟标准蓝牙鼠标 + 键盘, 电脑无需安装任何软件。\n中文打字需在电脑开启 HexNumpad (reg add \"HKCU\\Control Panel\\Input Method\" /v EnableHexNumpad /t REG_SZ /d 1 /f 后注销重登)。\n首次使用请在首页「连接电脑」完成蓝牙配对。</string>
+</resources>

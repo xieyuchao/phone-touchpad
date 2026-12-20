@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 旧机网络版: 琥珀色背景, 与正常版 (青蓝) 的图标区分 -->
+    <color name="ic_launcher_bg">#FF1B1206</color>
+</resources>

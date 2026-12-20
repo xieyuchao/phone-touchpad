@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 运行期私有文件
+.touchpad-pin
+server.log
+*.log
+
+# 打包产物与二进制（发布走 GitHub Releases）
+dist/
+*.apk
+*.idsig
+*.exe
+*.zip
+
+# Android 构建产物 / 本机配置 / 签名密钥
+phone-touchpad/android-app/.gradle/
+phone-touchpad/android-app/build/
+phone-touchpad/android-app/app/build/
+phone-touchpad/android-app/local.properties
+*.jks
+*.keystore
+
+# .NET 构建产物
+pc-launcher/bin/
+pc-launcher/obj/
+
+# 其他
+.workbuddy/
+.DS_Store
+Thumbs.db

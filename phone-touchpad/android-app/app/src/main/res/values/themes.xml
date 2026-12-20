@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.PhoneTouchpad" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/bg</item>
+        <item name="android:colorBackground">@color/bg</item>
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/muted</item>
+    </style>
+
+    <!-- 底部工具栏按钮 (注意: layout_* 只能在元素上写, style 里无效)
+         横屏底栏最多 11 个按钮, 窄屏 (如 1440x2560/560dpi 旧机) 每格仅 ~57dp:
+         去掉 Material 默认 24dp 左右内边距 + 13sp + 单行, 文字不再换行被裁切 -->
+    <style name="ToolBtn" parent="Widget.Material3.Button">
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">13sp</item>
+        <item name="backgroundTint">@color/bg2</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="android:paddingLeft">0dp</item>
+        <item name="android:paddingRight">0dp</item>
+        <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:gravity">center</item>
+        <!-- 窄屏/大字自动缩小字号, 保证按钮文字完整显示 -->
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeMinTextSize">8sp</item>
+        <item name="autoSizeMaxTextSize">14sp</item>
+    </style>
+
+    <!-- 键盘面板小键 -->
+    <style name="KeyBtn" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">12sp</item>
+        <item name="strokeColor">@color/bg3</item>
+        <item name="cornerRadius">10dp</item>
+    </style>
+
+</resources>

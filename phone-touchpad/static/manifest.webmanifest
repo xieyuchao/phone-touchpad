@@ -1,0 +1,19 @@
+{
+  "name": "手机触摸板",
+  "short_name": "触摸板",
+  "description": "让手机变成电脑的无线触摸板",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f14",
+  "theme_color": "#0b0f14",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

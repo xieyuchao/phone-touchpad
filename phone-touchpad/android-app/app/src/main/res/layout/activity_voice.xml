@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/voiceRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical"
+    android:padding="18dp"
+    tools:context=".VoiceActivity">
+
+    <!-- 顶栏 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnBack"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:text="← 返回"
+            android:textColor="@color/muted" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="语音输入"
+            android:textColor="@color/text"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnIme"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="44dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="8dp"
+            android:text="输入法"
+            android:textColor="@color/accent"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- 网络通道状态 (中文能不能发出去全看它) -->
+    <TextView
+        android:id="@+id/txtNet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/edit_bg"
+        android:gravity="center"
+        android:padding="10dp"
+        android:text="网络: 检查中…"
+        android:textColor="@color/accent"
+        android:textSize="13sp" />
+
+    <!-- 输入框: 调起手机自己的输入法, 用输入法里的 🎤 语音识别 (搜狗/讯飞/豆包/系统输入法) -->
+    <EditText
+        android:id="@+id/voiceInput"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/edit_bg"
+        android:gravity="center_vertical"
+        android:hint="点这里弹出手机键盘 → 点键盘上的 🎤 说话"
+        android:imeOptions="actionSend|flagNoExtractUi"
+        android:importantForAutofill="no"
+        android:inputType="textCapSentences"
+        android:maxLines="1"
+        android:paddingHorizontal="16dp"
+        android:scrollHorizontally="true"
+        android:singleLine="true"
+        android:textColor="@color/accent"
+        android:textColorHint="@color/muted"
+        android:textSize="17sp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:lineSpacingExtra="3dp"
+        android:text="说完约1秒自动发到电脑；发完还能直接改框里的字，电脑上刚打的那段会跟着改&#10;键盘上的「发送/完成/回车」= 同步修改后再给电脑按一下回车（比如直接发出聊天消息），并另外开始下一段&#10;键盘上没有 🎤? 点右上角「输入法」换成 搜狗 / 讯飞 / 豆包 等带语音的键盘"
+        android:textColor="@color/muted"
+        android:textSize="11sp" />
+
+    <CheckBox
+        android:id="@+id/swAuto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:buttonTint="@color/accent"
+        android:minHeight="0dp"
+        android:text="说完自动发送（停顿约1秒；期间/之后都可以修改框里的字）"
+        android:textColor="@color/accent"
+        android:textSize="13sp" />
+
+    <!-- 发送到电脑 + 新一段 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnSend"
+            style="@style/Widget.Material3.Button"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/accent"
+            android:text="⬆ 发送到电脑"
+            android:textColor="@color/bg"
+            android:textSize="19sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnNewSeg"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="64dp"
+            android:layout_marginStart="8dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="12dp"
+            android:text="新一段"
+            android:textColor="@color/accent"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- 测试打字 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnTest"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:paddingHorizontal="12dp"
+            android:text="测试打字"
+            android:textColor="@color/muted"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:text="验证通道: 点「测试打字」电脑应出现「你好Hello123」。中文要稳请开 server.py 并在首页「网络」连一次"
+            android:textColor="@color/muted"
+            android:textSize="11sp" />
+    </LinearLayout>
+</LinearLayout>

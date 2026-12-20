@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>手机触摸板</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="status" id="status">
+      <span class="dot" id="statusDot"></span>
+      <span class="label" id="statusLabel">连接中…</span>
+      <span class="latency" id="latency"></span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="btnFullscreen" title="全屏" aria-label="全屏">⛶</button>
+      <button class="icon-btn" id="btnSettings" title="设置" aria-label="设置">⚙</button>
+    </div>
+  </header>
+
+  <main id="pad" class="pad">
+    <div class="pad-glow"></div>
+    <div class="pad-hint" id="padHint">
+      <div class="hint-title">手机触摸板</div>
+      <div class="hint-line">单指移动 · 轻点单击 · 双指轻点右键</div>
+      <div class="hint-line">双指滑动滚动 · 长按后移动拖拽</div>
+    </div>
+    <div class="corner-mark tl"></div>
+    <div class="corner-mark tr"></div>
+    <div class="corner-mark bl"></div>
+    <div class="corner-mark br"></div>
+    <button class="exit-fullscreen" id="btnExitFullscreen">退出全屏</button>
+  </main>
+
+  <footer class="toolbar" id="toolbar">
+    <button class="tool-btn" data-btn="left">左键</button>
+    <button class="tool-btn" data-btn="middle">中键</button>
+    <button class="tool-btn" data-btn="right">右键</button>
+    <button class="tool-btn" id="btnDrag">拖拽</button>
+    <button class="tool-btn" id="btnKbd">键盘</button>
+  </footer>
+
+  <!-- 设置面板 -->
+  <div class="panel" id="settingsPanel" hidden>
+    <div class="panel-head">
+      <span>设置</span>
+      <button class="icon-btn" id="btnCloseSettings">✕</button>
+    </div>
+    <div class="panel-body">
+      <label class="row">
+        <span class="row-label">移动速度 <b id="sensVal">1.0</b></span>
+        <input type="range" id="sens" min="0.3" max="3" step="0.1" value="1">
+      </label>
+      <label class="row">
+        <span class="row-label">滚动速度 <b id="scrollSensVal">1.0</b></span>
+        <input type="range" id="scrollSens" min="0.3" max="3" step="0.1" value="1">
+      </label>
+      <div class="row toggle-row">
+        <span class="row-label">自然滚动 <small>手指上滑 = 页面往下</small></span>
+        <button class="toggle on" id="tglNatural" role="switch" aria-checked="true"><i></i></button>
+      </div>
+      <div class="row toggle-row">
+        <span class="row-label">轻点即单击</span>
+        <button class="toggle on" id="tglTap" role="switch" aria-checked="true"><i></i></button>
+      </div>
+      <div class="row toggle-row">
+        <span class="row-label">触感震动</span>
+        <button class="toggle on" id="tglHaptic" role="switch" aria-checked="true"><i></i></button>
+      </div>
+      <div class="row toggle-row">
+        <span class="row-label">常亮屏幕 <small>阻止自动息屏</small></span>
+        <button class="toggle on" id="tglWake" role="switch" aria-checked="true"><i></i></button>
+      </div>
+      <div class="about">
+        <div>手机触摸板 v1.0.0</div>
+        <div class="muted">电脑运行 server.py, 手机浏览器打开同一局域网地址</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 键盘面板 -->
+  <div class="panel kbd-panel" id="kbdPanel" hidden>
+    <div class="panel-head">
+      <span>键盘输入</span>
+      <button class="icon-btn" id="btnCloseKbd">✕</button>
+    </div>
+    <div class="panel-body">
+      <div class="kbd-target-wrap">
+        <input id="kbdInput" class="kbd-input" type="text" inputmode="text"
+               autocomplete="off" autocorrect="off" autocapitalize="off"
+               placeholder="在此输入, 文字发送到电脑">
+      </div>
+      <div class="kbd-keys">
+        <button class="key" data-key="Escape">Esc</button>
+        <button class="key" data-key="Tab">Tab</button>
+        <button class="key" data-key="ArrowUp">↑</button>
+        <button class="key" data-key="PageUp">PgUp</button>
+        <button class="key" data-key="Home">Home</button>
+      </div>
+      <div class="kbd-keys">
+        <button class="key" data-key="ArrowLeft">←</button>
+        <button class="key" data-key="ArrowDown">↓</button>
+        <button class="key" data-key="ArrowRight">→</button>
+        <button class="key" data-key="PageDown">PgDn</button>
+        <button class="key" data-key="End">End</button>
+      </div>
+      <div class="kbd-keys">
+        <button class="key" data-key="Backspace">退格</button>
+        <button class="key" data-key="Delete">Del</button>
+        <button class="key wide" data-key="Enter">回车</button>
+      </div>
+      <div class="kbd-keys">
+        <button class="key combo" data-combo="Control+c">Ctrl+C</button>
+        <button class="key combo" data-combo="Control+v">Ctrl+V</button>
+        <button class="key combo" data-combo="Control+x">Ctrl+X</button>
+        <button class="key combo" data-combo="Control+z">Ctrl+Z</button>
+        <button class="key combo" data-combo="Control+a">Ctrl+A</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 配对码 -->
+  <div class="overlay" id="pinOverlay" hidden>
+    <div class="pin-card">
+      <div class="pin-title">输入配对码</div>
+      <div class="pin-sub">配对码显示在电脑屏幕上</div>
+      <div class="pin-dots" id="pinDots">
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <div class="pin-error" id="pinError"></div>
+      <div class="pin-pad">
+        <button data-digit="1">1</button><button data-digit="2">2</button><button data-digit="3">3</button>
+        <button data-digit="4">4</button><button data-digit="5">5</button><button data-digit="6">6</button>
+        <button data-digit="7">7</button><button data-digit="8">8</button><button data-digit="9">9</button>
+        <button data-digit="clear" class="dim">清除</button>
+        <button data-digit="0">0</button>
+        <button data-digit="del" class="dim">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 连接断开提示 -->
+  <div class="toast" id="toast" hidden></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

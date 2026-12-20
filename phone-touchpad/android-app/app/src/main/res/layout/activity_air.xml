@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/airRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    tools:context=".AirActivity">
+
+<LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <!-- 顶栏 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnHome"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:paddingHorizontal="8dp"
+            android:text="← 首页"
+            android:textColor="@color/muted" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="体感遥控器"
+            android:textColor="@color/text"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnVoice"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginEnd="4dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="8dp"
+            android:text="🎤 语音"
+            android:textColor="@color/accent"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnTouchpad"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="42dp"
+            android:paddingHorizontal="8dp"
+            android:text="触摸板"
+            android:textColor="@color/accent" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/txtStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="体感运行中 · 摄像头朝电脑, 转动手机移动指针"
+        android:textColor="@color/ok"
+        android:textSize="12sp" />
+
+    <!-- 体感控制: 开关 + 灵敏度 + 反向 (紧凑) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnAirToggle"
+            style="@style/KeyBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingHorizontal="8dp"
+            android:text="体感: 开"
+            android:textColor="@color/accent" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="灵敏度"
+            android:textColor="@color/text"
+            android:textSize="12sp" />
+
+        <SeekBar
+            android:id="@+id/seekSens"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/txtSensVal"
+            android:layout_width="32dp"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:text="1.0"
+            android:textColor="@color/accent"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnInvX"
+            style="@style/KeyBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="4dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingHorizontal="7dp"
+            android:text="反向X" />
+
+        <Button
+            android:id="@+id/btnInvY"
+            style="@style/KeyBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="4dp"
+            android:minWidth="0dp"
+            android:minHeight="0dp"
+            android:paddingHorizontal="7dp"
+            android:text="反向Y" />
+    </LinearLayout>
+
+    <!-- ── 不常用小键 (3 列网格, 放中上部) ── -->
+
+    <!-- 导航区 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/btnNavBack" style="@style/KeyBtn"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginEnd="5dp" android:text="后退" android:textSize="13sp" />
+        <Button android:id="@+id/btnNavFwd" style="@style/KeyBtn"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginEnd="5dp" android:text="前进" android:textSize="13sp" />
+        <Button android:id="@+id/btnSwitch" style="@style/KeyBtn"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:text="切应用" android:textSize="13sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/btnCloseWin" style="@style/KeyBtn"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginEnd="5dp" android:text="关窗口" android:textSize="13sp" />
+        <Button android:id="@+id/btnPgUp" style="@style/KeyBtn"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginEnd="5dp" android:text="上页" android:textSize="13sp" />
+        <Button android:id="@+id/btnPgDn" style="@style/KeyBtn"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:text="下页" android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- 媒体区 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/btnPlay" style="@style/KeyBtn"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginEnd="5dp" android:text="播放" android:textSize="13sp" />
+        <Button android:id="@+id/btnPrev" style="@style/KeyBtn"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginEnd="5dp" android:text="上一曲" android:textSize="13sp" />
+        <Button android:id="@+id/btnNext" style="@style/KeyBtn"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:text="下一曲" android:textSize="13sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/btnVolUp" style="@style/KeyBtn"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginEnd="5dp" android:text="音量+" android:textSize="13sp" />
+        <Button android:id="@+id/btnVolDown" style="@style/KeyBtn"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginEnd="5dp" android:text="音量-" android:textSize="13sp" />
+        <Button android:id="@+id/btnMute" style="@style/KeyBtn"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:text="静音" android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- 演示区 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/btnF5" style="@style/KeyBtn"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginEnd="5dp" android:text="F5放映" android:textSize="13sp" />
+        <Button android:id="@+id/btnEsc" style="@style/KeyBtn"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginEnd="5dp" android:text="Esc" android:textSize="13sp" />
+        <Button android:id="@+id/btnBlack" style="@style/KeyBtn"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:text="黑屏" android:textSize="13sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal">
+
+        <Button android:id="@+id/btnWhite" style="@style/KeyBtn"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginEnd="5dp" android:text="白屏" android:textSize="13sp" />
+        <Button android:id="@+id/btnScrollUp" style="@style/KeyBtn"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginEnd="5dp" android:text="滚轮↑" android:textSize="13sp" />
+        <Button android:id="@+id/btnScrollDown" style="@style/KeyBtn"
+            android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:text="滚轮↓" android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- 弹性空白: 把常用键推到屏幕底部拇指区 -->
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- 中号常用 (底部拇指区): 双击 / 中键 / 返回桌面 / 任务视图 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnDbl"
+            style="@style/ToolBtn"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:paddingHorizontal="2dp"
+            android:text="双击"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/btnMiddle"
+            style="@style/ToolBtn"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:paddingHorizontal="2dp"
+            android:text="中键"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/btnDesktop"
+            style="@style/ToolBtn"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:paddingHorizontal="2dp"
+            android:text="返回桌面"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnTaskView"
+            style="@style/ToolBtn"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:paddingHorizontal="2dp"
+            android:text="任务视图"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- ★ 常用大按钮区: 左侧「🎤 语音输入」大按钮 + 右侧 左键(上)/右键(下) 竖排; 靠右靠拇指 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="2dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btnVoiceBig"
+            style="@style/ToolBtn"
+            android:layout_width="0dp"
+            android:layout_height="168dp"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/bg3"
+            android:text="🎤\n语音输入"
+            android:textColor="@color/accent"
+            android:textSize="19sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/btnLeft"
+                style="@style/ToolBtn"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:backgroundTint="@color/accent"
+                android:text="🖱 左键"
+                android:textColor="@color/bg"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnRight"
+                style="@style/ToolBtn"
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:layout_marginTop="8dp"
+                android:backgroundTint="@color/accent"
+                android:text="🖱 右键"
+                android:textColor="@color/bg"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 底部留白: 整组往上移, 不贴屏幕最底边 -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="64dp" />
+</LinearLayout>
+
+    <!-- 悬浮中键 (从触摸板页复刻): 按住上下拖 = 同款非线性摇杆丝滑滚动; 双击 = 移动位置; 轻点 = 中键单击 -->
+    <TextView
+        android:id="@+id/btnFloatMid"
+        android:layout_width="58dp"
+        android:layout_height="58dp"
+        android:layout_gravity="top|start"
+        android:background="@drawable/float_mid_bg"
+        android:clickable="true"
+        android:elevation="8dp"
+        android:focusable="false"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        android:gravity="center"
+        android:text="中键"
+        android:textColor="@color/accent"
+        android:textSize="13sp"
+        android:textStyle="bold" />
+</FrameLayout>
